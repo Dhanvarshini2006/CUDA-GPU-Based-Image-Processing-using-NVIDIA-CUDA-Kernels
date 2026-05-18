@@ -1,0 +1,17 @@
+#ifndef INCLUDE_IMAGE_IO_H_
+#define INCLUDE_IMAGE_IO_H_
+
+#include <string>
+#include <vector>
+
+struct Image {
+  int width;
+  int height;
+  int channels;
+  std::vector<unsigned char> pixels;
+};
+
+bool LoadPpmImage(const std::string& path, Image* image);
+bool SavePpmImage(const std::string& path, const Image& image);
+
+#endif  // INCLUDE_IMAGE_IO_H_

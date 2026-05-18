@@ -1,0 +1,17 @@
+#ifndef INCLUDE_CUDA_KERNELS_H_
+#define INCLUDE_CUDA_KERNELS_H_
+
+#include "image_io.h"
+
+enum class FilterType {
+  kGrayscale,
+  kInvert,
+  kBrightness
+};
+
+bool ProcessImageOnGpu(const Image& input,
+                       Image* output,
+                       FilterType filter_type,
+                       int brightness_value);
+
+#endif  // INCLUDE_CUDA_KERNELS_H_
